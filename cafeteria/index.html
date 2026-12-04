@@ -1,0 +1,404 @@
+<!doctype html>
+<html lang="es" data-type="place" data-radius="soft" data-buttons="block" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Crostell | Cafetería con obrador en Terrassa</title>
+<meta name="description" content="Cafetería con obrador propio en el Centre de Terrassa. Cafés, bollería, pan y desayunos. Reserva mesa de martes a domingo." data-assumed>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#ddd6c6">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400..600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/ui/cards.css">
+<link rel="stylesheet" href="assets/motion/motion.css">
+<link rel="stylesheet" href="assets/layout/layout.css">
+<style>
+:root {
+  --p-bg: #ddd6c6; --p-surface: #d2cab8; --p-ink: #2a2a26; --p-muted: #55534b;
+  --p-accent: #4f6238; --p-accent-ink: #ffffff; --p-action: #4f6238; --p-action-ink: #ffffff;
+  --p-inv-bg: #2a2a26; --p-inv-surface: #353430; --p-inv-ink: #ddd6c6; --p-inv-muted: #a39e92;
+  --p-inv-accent: #ddd6c6; --p-inv-accent-ink: #2a2a26; --p-inv-action: #ddd6c6; --p-inv-action-ink: #2a2a26;
+  --font-display: "Outfit", system-ui, sans-serif;
+  --font-text: "Outfit", system-ui, sans-serif;
+  --display-weight: 400;
+  --display-tracking: -0.03em;
+}
+/* pagina */
+.visit-card { background: var(--g-alt, var(--p-surface)); padding: 48px; }
+.visit__col > p, .visit__col > dl, .visit__col > address { margin: 0; }
+.visit__address { font-style: normal; font-size: 20px; line-height: 1.5; }
+.wa { display: grid; gap: var(--s-4); justify-items: start; margin-top: var(--s-6); }
+.wa p { margin: 0; }
+.visit__zona { display: inline-flex; align-items: center; min-height: 44px; width: fit-content; }
+.wa__aviso:empty { display: none; }
+.menu-groups { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-7) var(--s-5); align-content: start; }
+.menu-groups h3 { margin: 0 0 12px; font: 500 var(--t-label, 13px)/1.4 var(--font-text); letter-spacing: 0; color: var(--ink); }
+.pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--s-5); align-items: start; }
+.shot { display: block; min-width: 0; margin: 0; }
+.shot > img { display: block; width: 100%; height: auto; aspect-ratio: var(--r, 4 / 5); object-fit: cover; transition: transform .6s cubic-bezier(.2,.7,.2,1); }
+a.shot:hover > img, a.shot:focus-visible > img { transform: scale(1.03); }
+.pl-photo { margin: 0; }
+.historia__texto { display: grid; gap: var(--s-5); align-content: start; }
+.historia__texto p { margin: 0; max-width: 34ch; font-size: 20px; line-height: 1.5; }
+.trio { display: grid; grid-template-columns: 486fr 384fr 282fr; gap: var(--s-5); align-items: start; margin-top: var(--s-7); }
+@media (min-width: 1024px) { .trio > .shot > img { height: min(400px, 46svh); aspect-ratio: auto; } }
+.field__help { margin: 0; font-weight: 400; font-size: var(--t-small); color: var(--muted); }
+.field select { width: 100%; }
+.close__word { line-height: 1.15 !important; overflow: visible !important; }
+
+/* pulido (plantilla de web-pro, adaptado a la paleta y a las clases de esta pagina) */
+.form .field { grid-template-columns: minmax(0, 1fr); min-width: 0; align-content: start; }
+.form .field input[type="date"] { min-width: 0; }
+/* portada a pantalla completa con el texto sobre la foto */
+main > section.hero.hero--place { --ink: #f3eee0; position: relative; display: flex; flex-direction: column; justify-content: flex-end; height: 100svh; min-height: 560px; padding: var(--nav) 0 0; overflow: hidden; background: #191916; color: var(--ink); }
+main > section.hero.hero--place > picture.hero__bg { position: absolute; inset: var(--nav) 0 0 0; width: 100%; height: auto; max-height: none; margin: 0; z-index: 0; }
+main > section.hero.hero--place > picture.hero__bg > img { width: 100%; height: 100%; max-height: none; aspect-ratio: auto; object-fit: cover; }
+main > section.hero.hero--place::after { content: ""; position: absolute; inset: var(--nav) 0 0 0; z-index: 1; pointer-events: none; background: linear-gradient(to top, rgb(20 21 16 / .92) 0%, rgb(20 21 16 / .68) 38%, rgb(20 21 16 / .12) 78%); }
+main > section.hero.hero--place > .wrap { position: relative; z-index: 2; height: auto; flex: 0 0 auto; padding-bottom: clamp(28px, 6vh, 80px); }
+main > section.hero.hero--place .hero__text { display: flex !important; flex-direction: column; align-items: flex-start; gap: var(--s-5); }
+main > section.hero.hero--place .hero__text > h1 { max-width: 13ch; font-size: clamp(44px, 6.6vw, 96px); line-height: 1.04; color: var(--ink); }
+main > section.hero.hero--place .hero__lead { color: var(--ink); max-width: 36ch; }
+main > section.hero.hero--place .hero__text > .btn-row { margin-top: 0; }
+@media (max-width: 639px) {
+  main > section.hero.hero--place .hero__text > .btn-row { align-self: stretch; }
+  main > section.hero.hero--place > picture.hero__bg[data-phone-fill] { top: var(--nav) !important; bottom: 0 !important; height: auto !important; }
+}
+/* oferta: la antigua cinta, ahora una fila dentro del texto de la portada: nada se corta */
+.oferta { display: flex; flex-wrap: wrap; gap: 8px 24px; margin: 0; padding: 16px 0 0; list-style: none; width: 100%; border-top: 1px solid rgb(243 238 224 / .28); font: 400 clamp(18px, 2vw, 26px)/1.3 var(--font-display); }
+.oferta li { display: flex; align-items: center; gap: 10px; margin: 0; }
+.oferta li::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #a9bf7c; }
+.pl-photo, .shot { overflow: hidden; }
+.shot > img, .pl-photo > img { scale: var(--z, 1); translate: 0 var(--py, 0%); }
+.progreso { position: fixed; left: 0; top: 0; z-index: 90; width: 100%; height: 3px; background: var(--accent); transform-origin: 0 50%; transform: scaleX(0); pointer-events: none; }
+.nav { transition: box-shadow .35s; }
+.nav.con-sombra { box-shadow: 0 8px 24px rgb(42 42 38 / .12); }
+.footer .close__word { font-size: clamp(56px, 12vw, 172px) !important; margin-top: 0 !important; }
+.close__word .letra { display: inline-block; }
+/* las fotos, con un mismo tono para que parezcan del mismo local */
+.hero__bg img, .pl-photo:not([data-moment]) > img, .shot > img, .pl-photo[data-moment] { filter: grayscale(1) sepia(.24) contrast(1.07) brightness(.95); }
+/* una seccion oscura para romper la repeticion */
+main > #local { --bg: #2a2a26; --ink: #ece7da; --muted: #bdb7a8; --accent: #ddd6c6; --line: rgb(221 214 198 / .18); background: var(--bg); color: var(--ink); }
+#local :is(h2, p) { color: var(--ink); }
+@media (min-width: 1024px) { #visita .visit__cols { grid-template-columns: 1fr; } }
+/* menos vacio tambien en pantallas grandes */
+@media (min-width: 640px) {
+  :root { --padt: 112px; --padb: 96px; }
+  main > .section.section:not(.hero), footer.closing.closing { height: auto; min-height: 0; }
+  main > .section.section:not(.hero) > .wrap, footer.closing.closing > .wrap { height: auto; }
+}
+.form .field :is(input, select, textarea):not([aria-invalid="true"]) { border-color: color-mix(in oklab, var(--ink) 55%, transparent); }
+@media (max-width: 639px) {
+  :root { --padt: 80px; --padb: 16px; }
+  main > .section:not(.hero), footer.closing.closing { min-height: 0; }
+}
+@media (min-width: 1024px) {
+  .section-head--split { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--s-5); align-items: end; }
+  #cita .visit-card { padding: 32px 40px; }
+}
+.section-head--split p { font-size: 16px; }
+@media (max-width: 1023px) {
+  .section-head--split { display: grid; gap: var(--s-4); }
+  #visita .visit-card, #cita .visit-card { padding: 0; background: none; }
+}
+@media (min-width: 640px) and (max-width: 1023px) {
+  .shot.pair-foto > img { aspect-ratio: 1; }
+  .trio { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .trio > :first-child { grid-column: 1 / -1; --r: 2 / 1 !important; }
+  .trio > :not(:first-child) { grid-column: auto; --r: 1 !important; }
+  #visita .pl-photo > img { aspect-ratio: 2 / 1; height: auto; }
+  .cita-foto > img { aspect-ratio: 3 / 1 !important; height: auto !important; }
+  .visit__cols { align-items: start; }
+  .footer .close__word { font-size: 19vw !important; margin-top: var(--s-6) !important; }
+}
+@media (min-width: 640px) and (max-width: 800px) {
+  .footer .footer__nav { display: none; }
+  .footer .close__word { margin-top: 0 !important; font-size: 13vw !important; }
+}
+@media (max-width: 639px) {
+  #visita .pl-photo > img { aspect-ratio: 4 / 3; }
+  .shot.pair-foto > img { aspect-ratio: 4 / 5; }
+  .trio { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .trio > :first-child { grid-column: 1 / -1; --r: 4 / 3 !important; }
+  .trio > :not(:first-child) { grid-column: auto; --r: 1 !important; }
+  .cita-foto { display: none; }
+  .footer .footer__nav { display: none; }
+  .footer .close__word { font-size: 23vw !important; margin-top: var(--s-6) !important; }
+  .footer--visit .footer__legal { margin-top: 0; }
+  .footer .stack-4 { gap: 8px; }
+  #cita .form { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  #cita .form > .field:nth-child(-n+3), #cita .form > .btn-row, #cita .form > .form__status { grid-column: 1 / -1; }
+  .menu-groups { grid-template-columns: minmax(0, 1fr); gap: var(--s-6); }
+  .pair { gap: 12px; margin-top: var(--s-6); }
+}
+.footer__nav { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-5); margin-top: var(--s-5); }
+.footer__nav a { min-height: 44px; display: inline-flex; align-items: center; }
+.footer__address { font-style: normal; font-size: clamp(24px, 2.8vw, 40px); line-height: 1.25; }
+.footer__address a { color: inherit; text-decoration: none; }
+.footer__address a:hover { text-decoration: underline; }
+.footer__legal a:not(.credits) { min-height: 44px; display: inline-flex; align-items: center; }
+/* correcciones, vuelta 1 */
+@media (min-width: 640px) {
+  #cita .form { grid-template-columns: repeat(6, minmax(0, 1fr)); column-gap: 16px; align-items: start; }
+  #cita .form > .field:nth-child(-n+2) { grid-column: span 3; }
+  #cita .form > .field:nth-child(n+3) { grid-column: span 2; }
+}
+@media (min-width: 1024px) and (max-width: 1419px) {
+  #cita .grid > .visit-card { padding: 0; background: none; }
+  #cita .grid > .visit-card, #cita .grid > .cita-foto { grid-column: 1 / -1; }
+  #cita .cita-foto > img { aspect-ratio: 2 / 1 !important; height: auto !important; }
+}
+@media (min-width: 1420px) {
+  #cita .grid { align-items: stretch; }
+  #cita .cita-foto { position: relative; align-self: stretch; height: auto; aspect-ratio: auto; }
+  #cita .cita-foto > img { position: absolute; inset: 0; width: 100%; height: 100% !important; max-height: none; aspect-ratio: auto !important; }
+}
+@media (max-width: 1023px) { #local .historia { row-gap: var(--s-6); } }
+.footer .footer__legal { align-items: center; }
+.footer .footer__legal > span { display: inline-flex; align-items: center; gap: .4em; min-height: 44px; }
+/* movimiento */
+/* portada: animaciones.js mueve estas variables sin pisar la propiedad scale de motion.css */
+.hero--place > .hero__bg { translate: 0 var(--hy, 0%); }
+.hero--place .hero__bg > img { transform: scale(var(--hz, 1)); }
+@media (prefers-reduced-motion: no-preference) { .hero--place > .wrap { will-change: transform; } }
+</style>
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:title" content="Crostell | Cafetería con obrador en Terrassa">
+<meta property="og:description" content="Cafetería con obrador propio en el Centre de Terrassa." data-assumed>
+<meta property="og:image" content="assets/img/photo-f194319884-1280.webp">
+<meta name="twitter:card" content="summary_large_image">
+<!-- <link rel="canonical" href="https://[dominio del cliente]/"> -->
+<meta name="site-kind" content="other"><meta name="page-type" content="place"><meta name="page-kind" content="place">
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="assets/moments/moments.js">
+<link rel="modulepreload" href="assets/moments/lib.js">
+<link rel="modulepreload" href="assets/moments/picture-develops/moment.js">
+<style>.aviso-demo{position:fixed;left:8px;bottom:8px;z-index:200;max-width:min(340px,calc(100vw - 16px));padding:6px 10px;border-radius:6px;background:#111;color:#fff;font:500 12px/1.35 system-ui,sans-serif;pointer-events:none;opacity:.92}@media(max-width:639px){main>section.hero.hero--place>.wrap{padding-bottom:56px!important}}</style>
+</head>
+<body>
+<!-- type: place (compacta, 9 fotos de archivo)
+     deal: hero place (printed, a pantalla completa segun web-pro), nav nav-cards, close close-word (momento de tipo "name"), footer footer-visit,
+     rhythm space (con una seccion oscura, #local, de la plantilla web-pro), buttons block, mark leaf,
+     offer tall-small, place story (mas una fila de tres fotos), rooms: not used,
+     palette moss-sand (masilla calida y verde oliva, tonos de cafeteria y obrador), type outfit
+     moments: picture-develops en #visita
+     orden del encargo: portada, cinta, carta, ubicacion, local, cita, pie -->
+<header class="nav">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Saltar al contenido</a>
+    <a class="nav__logo" href="#top"><span class="mark" data-mark="leaf" aria-hidden="true"></span><span data-assumed>Crostell</span></a>
+    <nav class="nav__links" aria-label="Principal">
+      <div class="nav__item">
+        <a class="nav__link" href="#carta">Carta <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="nav__menu"><div class="wrap grid">
+          <a class="menu-card span-4" href="#carta"><div class="panel"><img class="frame__img" src="assets/img/photo-c141.webp" srcset="assets/img/photo-c141-500.webp 500w, assets/img/photo-c141-960.webp 960w, assets/img/photo-c141.webp 1280w" sizes="384px" width="1280" height="855" alt="Leche vertida desde una jarra de acero sobre una taza oscura sostenida en la mano" loading="lazy" decoding="async" data-source="library-057" data-subject="stand-in" style="object-position: 35% 55%"></div><span class="t-card">Cafés</span><span class="t-small muted" data-assumed>Café solo · 1,45&nbsp;€</span></a>
+          <a class="menu-card span-4" href="#carta"><div class="panel"><img class="frame__img" src="assets/img/photo-f90554023-960.webp" srcset="assets/img/photo-f90554023-500.webp 500w, assets/img/photo-f90554023-960.webp 960w" sizes="384px" width="960" height="620" alt="Hogazas de pan enharinadas sobre un paño de rayas" loading="lazy" decoding="async" data-source="stand-in" data-subject="stand-in" style="object-position: 50% 50%"></div><span class="t-card">Pan</span><span class="t-small muted" data-assumed>Barra rústica · 1,35&nbsp;€</span></a>
+          <a class="menu-card span-4" href="#local"><div class="panel"><img class="frame__img" src="assets/img/photo-f62280658.webp" srcset="assets/img/photo-f62280658-500.webp 500w, assets/img/photo-f62280658-960.webp 960w, assets/img/photo-f62280658.webp 1280w" sizes="384px" width="1280" height="852" alt="Panes de molde recién horneados en las baldas de un armario de madera" loading="lazy" decoding="async" data-source="stand-in" data-subject="stand-in" style="object-position: 40% 50%"></div><span class="t-card">El local</span><span class="t-small muted" data-assumed>Centre, Terrassa</span></a>
+        </div></div>
+      </div>
+      <div class="nav__item"><a class="nav__link" href="#visita">Horario</a></div>
+      <div class="nav__item"><a class="nav__link" href="#local">El local</a></div>
+    </nav>
+    <div class="nav__actions"><a class="btn btn--primary" href="#cita">Reservar mesa</a></div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menú"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero hero--place" id="portada" data-enter aria-labelledby="portada-h">
+    <picture class="hero__bg" data-phone-fill><source media="(max-width: 639px)" srcset="assets/img/photo-f194319884-780x975.webp 780w" sizes="100vw"><img src="assets/img/photo-f194319884-1280.webp" srcset="assets/img/photo-f194319884-500.webp 500w, assets/img/photo-f194319884-960.webp 960w, assets/img/photo-f194319884-1280.webp 1280w, assets/img/photo-f194319884.webp 1920w" sizes="100vw" width="1920" height="1282" alt="Manos amasando una bola de masa sobre una mesa enharinada" fetchpriority="high" decoding="async" data-source="stand-in" data-subject="stand-in" style="object-position: 62% 65%"></picture>
+    <div class="wrap"><div class="hero-text"><div class="hero__text">
+      <h1 id="portada-h">Cafetería con obrador en Terrassa</h1>
+      <p class="hero__lead" data-assumed>En el Centre. Martes a viernes desde las 8:00; sábado y domingo desde las 9:00.</p>
+      <div class="btn-row"><a class="btn btn--primary" href="#cita">Reservar mesa</a></div>
+      <ul class="oferta"><li>Café</li><li>Bollería</li><li>Pan de obrador</li><li>Desayunos</li></ul>
+    </div></div></div>
+  </section>
+
+  <section class="section" id="carta" aria-labelledby="carta-h" style="--hm: 2">
+    <div class="wrap">
+      <div class="section-head section-head--split">
+        <h2 id="carta-h">Carta y precios</h2>
+        <p data-assumed>Cafés, bollería, pan de obrador propio y desayunos, con el precio de cada cosa.</p>
+      </div>
+      <div class="grid grid--top">
+        <div class="span-6 menu-groups">
+          <div><h3>Cafés</h3><ul class="rows"><li><span class="rows__name">Café solo</span><span class="rows__value" data-assumed>1,45&nbsp;€</span></li><li><span class="rows__name">Café con leche</span><span class="rows__value" data-assumed>1,85&nbsp;€</span></li></ul></div>
+          <div><h3>Bollería</h3><ul class="rows"><li><span class="rows__name">Cruasán de mantequilla</span><span class="rows__value" data-assumed>1,90&nbsp;€</span></li><li><span class="rows__name">Ensaimada</span><span class="rows__value" data-assumed>2,15&nbsp;€</span></li></ul></div>
+          <div><h3>Pan</h3><ul class="rows"><li><span class="rows__name">Barra rústica</span><span class="rows__value" data-assumed>1,35&nbsp;€</span></li><li><span class="rows__name">Hogaza de masa madre, 750&nbsp;g</span><span class="rows__value" data-assumed>4,60&nbsp;€</span></li></ul></div>
+          <div><h3>Desayunos</h3><ul class="rows"><li><span class="rows__name">Tostada con tomate y aceite</span><span class="rows__value" data-assumed>2,95&nbsp;€</span></li><li><span class="rows__name">Café con leche y cruasán</span><span class="rows__value" data-assumed>3,50&nbsp;€</span></li></ul></div>
+        </div>
+        <div class="span-6 start-7 pair">
+          <a class="shot pair-foto" href="#local" aria-label="El local y su obrador (foto de café servido en una barra)" style="--r: 4 / 5"><img src="assets/img/photo-m61714648-960.webp" srcset="assets/img/photo-m61714648-500.webp 500w, assets/img/photo-m61714648-960.webp 960w" sizes="(max-width: 639px) 80vw, (max-width: 1023px) 75vw, 24vw" width="960" height="1440" alt="Café vertido desde una jarrita en una taza blanca sobre una barra de madera, junto a un vaso de agua" loading="lazy" decoding="async" data-source="library-057" data-subject="stand-in" style="object-position: 60% 70%"></a>
+          <a class="shot pair-foto" href="#local" aria-label="El local y su obrador (foto de hogazas de pan)" style="--r: 4 / 5"><img src="assets/img/photo-f90554023-960.webp" srcset="assets/img/photo-f90554023-500.webp 500w, assets/img/photo-f90554023-960.webp 960w" sizes="(max-width: 639px) 75vw, (max-width: 1023px) 75vw, 36vw" width="960" height="620" alt="Hogazas de pan enharinadas sobre un paño de rayas" loading="lazy" decoding="async" data-source="stand-in" data-subject="stand-in" style="object-position: 50% 50%"></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="visita" data-place="visit" aria-labelledby="visita-h">
+    <div class="wrap">
+      <div class="section-head"><h2 id="visita-h">Horario y zona</h2></div>
+      <div class="grid grid--top">
+        <div class="span-6 visit-card">
+          <div class="visit">
+            <div class="visit__cols">
+              <div class="visit__col stack-4">
+                <address class="visit__address" data-assumed>Centre, Terrassa</address>
+                <a class="link visit__zona" href="https://www.openstreetmap.org/search?query=Centre+Terrassa">Ver la zona</a>
+              </div>
+              <div class="visit__col"><dl class="hours" data-tz="Europe/Madrid" data-assumed><dt data-days="tue-fri">Martes a viernes</dt><dd>8:00 a 19:30</dd><dt data-days="sat,sun">Sábado y domingo</dt><dd>9:00 a 14:30</dd><dt data-days="mon">Lunes</dt><dd>cerrado</dd></dl></div>
+            </div>
+            <div class="wa">
+              <p data-assumed>Pago: efectivo, tarjeta o Bizum.</p>
+              <p>WhatsApp: <span data-assumed>000 000 000</span></p>
+              <button class="btn btn--secondary" type="button" data-whatsapp data-aviso="Este número de WhatsApp todavía no recibe mensajes. Usa el formulario para reservar mesa.">Escribir por WhatsApp</button>
+              <p class="wa__aviso" role="status" data-wa-status></p>
+            </div>
+          </div>
+        </div>
+        <figure class="pl-photo span-6 start-7" style="--pl-r: 1.3333" data-moment="picture-develops"><img src="assets/img/photo-m187311853-1200.webp" srcset="assets/img/photo-m187311853-1200.webp 1200w" sizes="(max-width: 1023px) 100vw, 50vw" width="1200" height="800" alt="Manos prensando café molido en el portafiltro junto a la cafetera" loading="lazy" decoding="async" data-source="library-057" data-subject="stand-in" style="object-position: 58% 50%"></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="local" aria-labelledby="local-h" style="--h: 2">
+    <div class="wrap">
+      <div class="section-head"><h2 id="local-h">El local y su obrador</h2></div>
+      <div class="grid grid--top historia">
+        <div class="span-6 historia__texto">
+          <p data-assumed>El pan y la bollería de la carta los hacemos en nuestro propio obrador. Puedes acompañarlos con un café o venir a desayunar.</p>
+          <p data-assumed>El fin de semana abrimos solo hasta las 14:30. Los lunes cerramos.</p>
+        </div>
+        <figure class="pl-photo span-6 start-7" style="--pl-r: 1.3333"><img src="assets/img/photo-f9771552.webp" srcset="assets/img/photo-f9771552-500.webp 500w, assets/img/photo-f9771552-960.webp 960w, assets/img/photo-f9771552.webp 1280w" sizes="(max-width: 1023px) 100vw, 50vw" width="1280" height="853" alt="Tres hogazas saliendo del horno sobre una pala de madera" loading="lazy" decoding="async" data-source="stand-in" data-subject="stand-in" style="object-position: 55% 60%"></figure>
+      </div>
+      <div class="trio">
+        <a class="shot" href="#carta" aria-label="Carta y precios (foto de panes en un armario)" style="--r: 4 / 3"><img src="assets/img/photo-f62280658.webp" srcset="assets/img/photo-f62280658-500.webp 500w, assets/img/photo-f62280658-960.webp 960w, assets/img/photo-f62280658.webp 1280w" sizes="(max-width: 1023px) 100vw, 40vw" width="1280" height="852" alt="Panes de molde recién horneados en las baldas de un armario de madera" loading="lazy" decoding="async" data-source="stand-in" data-subject="stand-in" style="object-position: 40% 50%"></a>
+        <a class="shot" href="#carta" aria-label="Carta y precios (foto de un espresso)" style="--r: 1"><img src="assets/img/photo-m61713028.webp" srcset="assets/img/photo-m61713028-500.webp 500w, assets/img/photo-m61713028-960.webp 960w, assets/img/photo-m61713028.webp 1280w" sizes="(max-width: 1023px) 75vw, 40vw" width="1280" height="853" alt="Espresso cayendo de un portafiltro en una cafetera cromada" loading="lazy" decoding="async" data-source="library-057" data-subject="stand-in" style="object-position: 60% 50%"></a>
+        <a class="shot" href="#cita" aria-label="Reserva de mesa (foto de leche vertida en una taza)" style="--r: 3 / 4"><img src="assets/img/photo-c141.webp" srcset="assets/img/photo-c141-500.webp 500w, assets/img/photo-c141-960.webp 960w, assets/img/photo-c141.webp 1280w" sizes="(max-width: 1023px) 75vw, 40vw" width="1280" height="855" alt="Leche vertida desde una jarra de acero sobre una taza oscura sostenida en la mano" loading="lazy" decoding="async" data-source="library-057" data-subject="stand-in" style="object-position: 35% 55%"></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="cita" aria-labelledby="cita-h" style="--hm: 2">
+    <div class="wrap">
+      <div class="section-head section-head--split">
+        <h2 id="cita-h">Reserva de mesa</h2>
+        <p data-assumed>Dinos cuántos venís, qué día y a qué hora. Abrimos de martes a domingo.</p>
+      </div>
+      <div class="grid grid--top">
+        <div class="span-6 visit-card">
+          <form class="form" id="reserva" action="mailto:hola@crostell.example" method="post" enctype="text/plain" data-endpoint="" data-fix="Campos por corregir: {n}." data-sending="Enviando" data-sent="Tu petición para reservar mesa está enviada." data-failed="La petición para reservar mesa no se ha enviado. Revisa tu conexión y vuelve a pulsar el botón.">
+            <div class="field"><label for="f-nombre">Nombre</label><input id="f-nombre" name="nombre" type="text" autocomplete="name" pattern=".*\S.*" required aria-describedby="f-nombre-err"><p class="field__error" id="f-nombre-err" hidden>Escribe tu nombre en el campo Nombre.</p></div>
+            <div class="field"><label for="f-correo">Correo</label><input id="f-correo" name="correo" type="email" autocomplete="email" inputmode="email" pattern="[^@\s]+@[^@\s]+\.[^@\s]+" required aria-describedby="f-correo-err"><p class="field__error" id="f-correo-err" hidden>Escribe tu correo completo en el campo Correo, con la arroba y el dominio.</p></div>
+            <div class="field"><label for="f-personas">Número de personas</label><input id="f-personas" name="personas" type="text" inputmode="numeric" autocomplete="off" pattern="\s*[1-8]\s*" required aria-describedby="f-personas-ayuda f-personas-err"><p class="field__help" id="f-personas-ayuda" data-assumed>De 1 a 8 personas.</p><p class="field__error" id="f-personas-err" data-assumed hidden>Escribe en Número de personas una cifra entera del 1 al 8.</p></div>
+            <div class="field"><label for="f-dia">Día</label><input id="f-dia" name="dia" type="date" autocomplete="off" required aria-describedby="f-dia-err"><p class="field__error" id="f-dia-err" data-assumed hidden>Elige en Día una fecha a partir de hoy, de martes a domingo. Los lunes cerramos.</p></div>
+            <div class="field"><label for="f-hora">Hora</label><select id="f-hora" name="hora" required aria-describedby="f-hora-err"><option value="">Elige una hora</option><option>8:00</option><option>8:30</option><option>9:00</option><option>9:30</option><option>10:00</option><option>10:30</option><option>11:00</option><option>11:30</option><option>12:00</option><option>12:30</option><option>13:00</option><option>13:30</option><option>14:00</option><option>14:30</option><option>15:00</option><option>15:30</option><option>16:00</option><option>16:30</option><option>17:00</option><option>17:30</option><option>18:00</option><option>18:30</option><option>19:00</option></select><p class="field__error" id="f-hora-err" hidden>Elige en Hora una de la lista. Si está vacía o la hora ya ha pasado, cambia el día.</p></div>
+            <div class="btn-row"><button class="btn btn--primary" type="submit">Reservar mesa</button></div>
+            <p class="form__status" role="status" data-form-status></p>
+          </form>
+        </div>
+        <figure class="pl-photo span-6 start-7 cita-foto" style="--pl-r: 0.9"><img src="assets/img/photo-f187608984.webp" srcset="assets/img/photo-f187608984-500.webp 500w, assets/img/photo-f187608984-960.webp 960w, assets/img/photo-f187608984.webp 1280w" sizes="(max-width: 1023px) 100vw, 50vw" width="1280" height="1918" alt="Vaso de café sobre una mesa redonda de madera junto a un libro abierto" loading="lazy" decoding="async" data-source="stand-in" data-subject="stand-in" style="object-position: 75% 58%"></figure>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer closing footer--visit" id="pie" aria-label="Pie de página">
+  <div class="wrap">
+    <div class="closing__cta close--word">
+      <p class="close__word" aria-hidden="true" data-assumed>Crostell</p>
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-6 stack-4">
+          <address class="footer__address" data-assumed><a href="https://www.openstreetmap.org/search?query=Centre+Terrassa">Centre, Terrassa</a></address>
+        </div>
+        <div class="span-6 start-7 stack-4">
+          <h3>Horario</h3>
+          <dl class="hours" data-tz="Europe/Madrid" data-assumed><dt data-days="tue-fri">Martes a viernes</dt><dd>8:00 a 19:30</dd><dt data-days="sat,sun">Sábado y domingo</dt><dd>9:00 a 14:30</dd><dt data-days="mon">Lunes</dt><dd>cerrado</dd></dl>
+        </div>
+      </div>
+      <div class="footer__nav">
+        <a class="nav__logo" href="#top"><span class="mark" data-mark="leaf" aria-hidden="true"></span><span data-assumed>Crostell</span></a>
+        <a class="link" href="#carta">Carta</a> <a class="link" href="#visita">Horario</a> <a class="link" href="#local">El local</a>
+      </div>
+      <div class="footer__legal">
+        <span data-assumed>&copy; 2026 Crostell</span><span><a href="privacidad.html">Privacidad</a> · <a href="condiciones.html">Condiciones</a></span>
+        <a class="credits" href="credits.html">Fotografías vía Wikimedia Commons</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<nav class="actionbar" aria-label="Acciones rápidas"><a class="btn btn--primary" href="#cita">Reservar mesa</a></nav>
+
+<script type="module" src="assets/system.js"></script>
+<script type="module" src="assets/motion/motion.js"></script>
+<script type="module" src="assets/layout/layout.js"></script>
+<script>
+(() => {
+const form = document.querySelector('#reserva');
+const dia = form.querySelector('#f-dia'), hora = form.querySelector('#f-hora');
+const dos = n => String(n).padStart(2, '0');
+const fechaLocal = d => `${d.getFullYear()}-${dos(d.getMonth() + 1)}-${dos(d.getDate())}`;
+// horas cada 30 minutos: martes a viernes 8:00-19:00, fin de semana 9:00-14:00, lunes ninguna
+function horasDe(semana) {
+  if (semana === 1) return [];
+  const finde = semana === 0 || semana === 6;
+  const lista = [];
+  for (let m = finde ? 540 : 480; m <= (finde ? 840 : 1140); m += 30) lista.push(m);
+  return lista;
+}
+function revisar() {
+  const ahora = new Date(), hoy = fechaLocal(ahora), minutos = ahora.getHours() * 60 + ahora.getMinutes();
+  dia.min = hoy;
+  const fecha = dia.valueAsDate, semana = fecha ? fecha.getUTCDay() : null;
+  const pasado = dia.value !== '' && dia.value < hoy;
+  dia.setCustomValidity(semana === 1 || pasado ? 'Fecha no disponible' : '');
+  let lista = semana === null ? horasDe(2) : pasado ? [] : horasDe(semana);
+  if (dia.value === hoy) lista = lista.filter(m => m > minutos);
+  const textos = lista.map(m => `${Math.floor(m / 60)}:${dos(m % 60)}`);
+  const actuales = [...hora.options].slice(1).map(o => o.value);
+  if (actuales.join() !== textos.join()) {
+    const elegida = hora.value;
+    hora.length = 1;
+    textos.forEach(t => hora.add(new Option(t)));
+    hora.value = textos.includes(elegida) ? elegida : '';
+  }
+}
+// en captura sobre el form, para ir antes que system.js
+form.addEventListener('input', revisar, true);
+form.addEventListener('change', revisar, true);
+form.querySelector('[type="submit"]').addEventListener('click', revisar);
+form.addEventListener('reset', () => setTimeout(revisar));
+revisar();
+})();
+</script>
+<script type="module">
+const wa = document.querySelector('[data-whatsapp]');
+wa.addEventListener('click', () => { document.querySelector('[data-wa-status]').textContent = wa.dataset.aviso; });
+
+const nav = document.querySelector('.nav'), fuera = document.querySelectorAll('main, footer, .actionbar');
+let antes = false;
+new MutationObserver(() => {
+  const abierto = nav.classList.contains('is-open');
+  if (abierto === antes) return;
+  antes = abierto;
+  fuera.forEach(x => x.inert = abierto);
+  if (abierto) nav.querySelector('.nav__link:not(.skip-link)').focus();
+}).observe(nav, { attributeFilter: ['class'] });
+nav.querySelectorAll('.nav__expand').forEach(b => b.setAttribute('aria-label',
+  'Mostrar enlaces de ' + b.closest('.nav__item').querySelector('.nav__link').textContent.trim()));
+</script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" integrity="sha384-HOvlOYPIs/zjoIkWUGXkVmXsjr8GuZLV+Q+rcPwmJOVZVpvTSXQChiN4t9Euv9Vc" crossorigin="anonymous" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" integrity="sha384-P8VzCVnT9NBUkMrpcIZrJbA7EBjJvh/fJS6PmP+4nLIM284DtsImIv8D0fFjIkeh" crossorigin="anonymous" defer></script>
+<script src="animaciones.js" defer></script>
+<div class="aviso-demo" role="note">Web de demostración · datos inventados</div>
+<script>document.addEventListener('submit',function(e){e.preventDefault();var f=e.target;setTimeout(function(){if(f.querySelector('[aria-invalid="true"]'))return;var p=f.querySelector('.aviso-envio')||f.appendChild(document.createElement('p'));p.className='aviso-envio';p.setAttribute('role','status');p.style.gridColumn='1 / -1';p.textContent='Esto es una demostración: no se ha enviado ni guardado nada.'},50)},true)</script>
+</body>
+</html>

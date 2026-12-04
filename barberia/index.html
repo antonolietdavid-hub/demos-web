@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="es" data-type="place" data-radius="soft" data-buttons="solid" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Barbería Corvell: barbería masculina en el Centre de Sabadell</title>
+<meta name="description" content="Corte, barba y afeitado a navaja para hombre en el Centre de Sabadell, con precios a la vista y cita desde la web.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#f4efe6">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Besley:wght@400..600&family=Albert+Sans:wght@400..600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/ui/cards.css">
+<link rel="stylesheet" href="assets/motion/motion.css">
+<link rel="stylesheet" href="assets/layout/layout.css">
+<style>
+:root {
+  --p-bg: #f4efe6; --p-surface: #eae2d4; --p-ink: #1c1916; --p-muted: #5f5a55;
+  --p-accent: #7c2d22; --p-accent-ink: #f4efe6; --p-action: #7c2d22; --p-action-ink: #f4efe6;
+  --p-inv-bg: #1c1916; --p-inv-surface: #282522; --p-inv-ink: #f4efe6; --p-inv-muted: #a8a29b;
+  --p-inv-accent: #f4efe6; --p-inv-accent-ink: #1c1916; --p-inv-action: #f4efe6; --p-inv-action-ink: #1c1916;
+  --font-display: "Besley", Georgia, serif;
+  --font-text: "Albert Sans", system-ui, sans-serif;
+  --display-weight: 400;
+  --display-tracking: -0.02em;
+}
+.visit-card { background: var(--g-alt, var(--p-surface)); padding: 48px; }
+.type-moment { font: var(--display-weight) clamp(40px, 7vw, 96px)/1.02 var(--font-display); letter-spacing: -0.03em; margin: 0 0 var(--s-7); }
+.type-moment a { color: inherit; text-decoration: underline 2px transparent; text-underline-offset: 8px; transition: text-decoration-color .35s; }
+.type-moment a:hover, .type-moment a:focus-visible { text-decoration-color: currentColor; }
+.visit__col > p, .visit__col > dl { margin-top: 0; }
+.type-moment a { background: none !important; }
+.menu-groups { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-5); align-content: start; }
+.menu-groups .t-label { margin: 0 0 12px; color: var(--ink); font-weight: 500; }
+.menu-groups .rows__name small { display: block; font-weight: 400; color: var(--muted); font-size: 16px; }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-5); align-content: start; }
+.shot { display: block; overflow: hidden; min-width: 0; }
+@media (min-width: 1024px) { .trio > .shot > img { height: min(480px, 52svh); aspect-ratio: auto; } }
+.trio { display: grid; grid-template-columns: 486fr 384fr 282fr; gap: var(--s-5); align-items: start; }
+.type-moment a { display: block; width: 100%; }
+.close__word { flex: 0 0 auto; font-size: clamp(56px, 10vw, 140px) !important; line-height: 1.15 !important; overflow: visible !important; }
+.shot > img { display: block; width: 100%; height: auto; aspect-ratio: var(--r, 4 / 5); object-fit: cover; transition: transform .6s cubic-bezier(.2,.7,.2,1); }
+a.shot:hover > img, a.shot:focus-visible > img { transform: scale(1.03); }
+.menu-card .panel { --p-h: 288px; }
+.shot.pair-foto > img { aspect-ratio: 3 / 5; }
+.shot.pair-foto:first-child > img { object-position: 38% 50%; }
+.trio > .shot:nth-child(2) > img { object-position: 62% 50%; }
+@media (max-width: 639px) { .section-head--split p .link { display: flex; width: fit-content; } }
+@media (min-width: 1024px) { #cita .visit-card { padding: 32px 48px; } }
+/* la portada llena la primera pantalla de escritorio: la foto crece y no queda una banda vacia bajo el boton */
+@media (min-width: 1024px) and (min-height: 780px) { main > .hero.hero--place { --photo: min(600px, calc(100svh - var(--nav) - 232px)); } }
+.field textarea { min-height: 64px; }
+.form .field { grid-template-columns: minmax(0, 1fr); min-width: 0; }
+.form .field input[type="date"] { min-width: 0; }
+/* portada a pantalla completa con el texto sobre la foto */
+main > section.hero.hero--place { --ink: #f4efe6; position: relative; display: flex; flex-direction: column; justify-content: flex-end; height: 100svh; min-height: 560px; padding: var(--nav) 0 0; overflow: hidden; background: #14110f; color: var(--ink); }
+main > section.hero.hero--place > picture.hero__bg { position: absolute; inset: var(--nav) 0 0 0; width: 100%; height: auto; max-height: none; margin: 0; z-index: 0; }
+main > section.hero.hero--place > picture.hero__bg > img { width: 100%; height: 100%; max-height: none; aspect-ratio: auto; object-fit: cover; }
+main > section.hero.hero--place::after { content: ""; position: absolute; inset: var(--nav) 0 0 0; z-index: 1; pointer-events: none; background: linear-gradient(to top, rgb(15 11 9 / .92) 0%, rgb(15 11 9 / .68) 38%, rgb(15 11 9 / .12) 78%); }
+main > section.hero.hero--place > .wrap { position: relative; z-index: 2; height: auto; flex: 0 0 auto; padding-bottom: clamp(28px, 6vh, 80px); }
+main > section.hero.hero--place .hero__text { display: flex; flex-direction: column; align-items: flex-start; gap: var(--s-5); }
+main > section.hero.hero--place .hero__text > h1 { max-width: 13ch; font-size: clamp(44px, 6.6vw, 96px); line-height: 1.04; color: var(--ink); }
+main > section.hero.hero--place .hero__lead { color: var(--ink); max-width: 36ch; }
+main > section.hero.hero--place .hero__text > .btn-row { margin-top: 0; }
+@media (max-width: 639px) { main > section.hero.hero--place .hero__text > .btn-row { align-self: stretch; } }
+main > section.hero.hero--place .hero__text { display: flex !important; flex-direction: column; align-items: flex-start; }
+@media (max-width: 639px) {
+  main > section.hero.hero--place > picture.hero__bg[data-phone-fill] { top: var(--nav) !important; bottom: 0 !important; height: auto !important; }
+}
+.footer .close__word { font-size: clamp(56px, 8vw, 112px) !important; margin-top: 0 !important; }
+/* oferta: la antigua cinta, ahora una fila dentro del texto de la portada: nada se corta */
+.oferta { display: flex; flex-wrap: wrap; gap: 8px 24px; margin: 0; padding: 16px 0 0; list-style: none; width: 100%; border-top: 1px solid rgb(244 239 230 / .28); font: 400 clamp(18px, 2vw, 26px)/1.3 var(--font-display); }
+.oferta li { display: flex; align-items: center; gap: 10px; margin: 0; }
+.oferta li::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #c9b79c; }
+.pl-photo, .shot { overflow: hidden; }
+.shot > img, .pl-photo > img { scale: var(--z, 1); translate: 0 var(--py, 0%); }
+.progreso { position: fixed; left: 0; top: 0; z-index: 90; width: 100%; height: 3px; background: var(--accent); transform-origin: 0 50%; transform: scaleX(0); pointer-events: none; }
+.nav { transition: box-shadow .35s; }
+.nav.con-sombra { box-shadow: 0 8px 24px rgb(20 17 15 / .12); }
+.close__word .letra { display: inline-block; }
+/* las fotos, con un mismo tono para que parezcan del mismo local */
+.hero__bg img, .pl-photo > img, .shot > img { filter: grayscale(1) sepia(.24) contrast(1.07) brightness(.95); }
+/* una seccion oscura para romper la repeticion */
+main > #local { --bg: #1c1916; --ink: #f4efe6; --muted: #bdb3a7; --accent: #f4efe6; --line: rgb(244 239 230 / .18); background: var(--bg); color: var(--ink); }
+#local :is(h2, p, .link) { color: var(--ink); }
+@media (min-width: 1024px) { #visita .visit__cols { grid-template-columns: 1fr; } }
+/* menos vacio tambien en pantallas grandes */
+@media (min-width: 640px) {
+  :root { --padt: 112px; --padb: 96px; }
+  main > .section.section:not(.hero), footer.closing.closing { height: auto; min-height: 0; }
+  main > .section.section:not(.hero) > .wrap, footer.closing.closing > .wrap { height: auto; }
+}
+.form .field :is(input, select, textarea):not([aria-invalid="true"]) { border-color: color-mix(in oklab, var(--ink) 55%, transparent); }
+@media (max-width: 639px) {
+  :root { --padt: 80px; --padb: 16px; }
+  main > .section:not(.hero), footer.closing.closing { min-height: 0; }
+}
+@media (min-width: 1024px) {
+  .section-head--split { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--s-5); align-items: end; }
+}
+.section-head--split p { font-size: 16px; }
+@media (max-width: 1023px) {
+  .section-head--split { display: grid; gap: var(--s-4); }
+  #visita .visit-card, #cita .visit-card { padding: 0; background: none; }
+}
+@media (min-width: 640px) and (max-width: 1023px) {
+  .shot.pair-foto > img { aspect-ratio: 1; }
+  .trio { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .trio > :first-child { grid-column: 1 / -1; --r: 2 / 1 !important; }
+  .trio > :not(:first-child) { grid-column: auto; --r: 1 !important; }
+  #visita .pl-photo > img { aspect-ratio: 2 / 1; height: auto; }
+  .cita-foto > img { aspect-ratio: 3 / 1 !important; height: auto !important; }
+  .visit__cols { align-items: start; }
+  .footer .close__word { font-size: 19vw !important; margin-top: var(--s-6); }
+}
+@media (min-width: 640px) and (max-width: 800px) {
+  .footer .footer__nav { display: none; }
+  .footer .close__word { margin-top: 0; font-size: 13vw !important; }
+}
+@media (max-width: 639px) {
+  .type-moment { margin-bottom: var(--s-5); }
+  .visit__col > p { display: none; }
+  .visit__rows > li { flex-direction: row; align-items: center; justify-content: space-between; min-height: 44px; padding: 0; }
+  #visita .pl-photo > img { aspect-ratio: 4 / 3; }
+  .shot.pair-foto > img { aspect-ratio: 11 / 8; }
+  .trio { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .trio > :first-child { grid-column: 1 / -1; --r: 4 / 3 !important; }
+  .trio > :not(:first-child) { grid-column: auto; --r: 1 !important; }
+  .field--notas textarea { min-height: 48px; height: 48px; }
+  .cita-foto { display: none; }
+  .footer .footer__nav, .closing__cta .section-head--split p { display: none; }
+  .footer .close__word { font-size: 23vw !important; margin-top: var(--s-6); }
+  .footer--visit .footer__legal { margin-top: 0; }
+  .footer .stack-4 { gap: 8px; }
+  #cita .form { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  #cita .form > .field:nth-child(-n+2) { grid-column: 1 / -1; }
+  .menu-groups, .pair { grid-template-columns: minmax(0, 1fr); }
+  .pair { gap: 12px; margin-top: var(--s-6); }
+}
+.footer__nav { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-5); margin-top: var(--s-5); }
+.footer__nav a { min-height: 44px; display: inline-flex; align-items: center; }
+.footer__address a { color: inherit; text-decoration: none; }
+.footer__address a:hover { text-decoration: underline; }
+.footer__wide { margin: var(--s-7) 0 0; font: var(--display-weight) min(10.4vw, 138px)/1 var(--font-display); letter-spacing: -0.04em; white-space: nowrap; }
+@media (max-width: 639px) { .footer__wide { font-size: 9.4vw; } }
+</style>
+<meta name="robots" content="noindex">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="Barbería Corvell">
+<meta property="og:image:alt" content="Portada de la web de Barbería Corvell: corte con peine y máquina">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Barbería Corvell: barbería masculina en el Centre de Sabadell">
+<meta property="og:description" content="Corte, barba y afeitado a navaja en el Centre de Sabadell.">
+<meta property="og:image" content="share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<!-- <link rel="canonical" href="https://[dominio del cliente]/"> -->
+<meta name="site-kind" content="other"><meta name="page-type" content="place"><meta name="page-kind" content="place">
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="assets/moments/moments.js">
+<link rel="modulepreload" href="assets/moments/lib.js">
+<link rel="modulepreload" href="assets/moments/picture-develops/moment.js">
+<style>.aviso-demo{position:fixed;left:8px;bottom:8px;z-index:200;max-width:min(340px,calc(100vw - 16px));padding:6px 10px;border-radius:6px;background:#111;color:#fff;font:500 12px/1.35 system-ui,sans-serif;pointer-events:none;opacity:.92}@media(max-width:639px){main>section.hero.hero--place>.wrap{padding-bottom:56px!important}}</style>
+</head>
+<body>
+<!-- type: place
+     deal: hero place (printed), nav nav-cards, close close-word (in the footer), footer footer-visit, rhythm space, buttons solid, mark ring,
+     offer pair, place trio (bleed dealt first, no frame for it), type moment address, palette brand (hueso, tinta, granate), type besley
+     moments: picture-develops on #visita -->
+<header class="nav">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Saltar al contenido</a>
+    <a class="nav__logo" href="#top"><span class="mark" data-mark="ring" aria-hidden="true"></span>Barbería Corvell</a>
+    <nav class="nav__links" aria-label="Principal">
+      <div class="nav__item">
+        <a class="nav__link" href="#servicios">Servicios <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="nav__menu"><div class="wrap grid">
+          <a class="menu-card span-4" href="#servicios"><div class="panel"><img class="frame__img" src="assets/img/photo-f116285951-1280.webp" srcset="assets/img/photo-f116285951-500.webp 500w, assets/img/photo-f116285951-960.webp 960w, assets/img/photo-f116285951-1280.webp 1280w" sizes="384px" width="1280" height="853" alt="Corte con peine y máquina visto desde atrás" decoding="async" data-source="stand-in" data-subject="stand-in"></div><span class="t-card">Corte de pelo</span><span class="t-small muted">Clásico <span data-assumed>17 €</span></span></a>
+          <a class="menu-card span-4" href="#servicios"><div class="panel"><img class="frame__img" src="assets/img/photo-f116286199.webp" srcset="assets/img/photo-f116286199-500.webp 500w, assets/img/photo-f116286199-960.webp 960w, assets/img/photo-f116286199.webp 1280w" sizes="384px" width="1280" height="853" alt="Afeitado a navaja con espuma" decoding="async" data-source="stand-in" data-subject="stand-in"></div><span class="t-card">Barba y afeitado</span><span class="t-small muted">Desde <span data-assumed>8 €</span></span></a>
+          <a class="menu-card span-4" href="#local"><div class="panel"><img class="frame__img" src="assets/img/photo-f32760214.webp" srcset="assets/img/photo-f32760214-500.webp 500w, assets/img/photo-f32760214-960.webp 960w, assets/img/photo-f32760214.webp 1280w" sizes="384px" width="1280" height="853" alt="Navaja, cuenco y brocha" decoding="async" data-source="stand-in" data-subject="stand-in"></div><span class="t-card">El local</span><span class="t-small muted">Sillones y herramientas</span></a>
+        </div></div>
+      </div>
+      <div class="nav__item"><a class="nav__link" href="#local">Local</a></div>
+      <div class="nav__item"><a class="nav__link" href="#visita">Visita</a></div>
+      <div class="nav__item"><a class="nav__link" href="#contacto">Horario</a></div>
+    </nav>
+    <div class="nav__actions"><a class="btn btn--primary" href="#cita">Reservar cita</a></div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menú"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+  </div>
+</header>
+<main id="top">
+  <section class="hero hero--place" data-enter aria-labelledby="hero-h">
+    <picture class="hero__bg" data-phone-fill><source media="(max-width: 639px)" srcset="assets/img/photo-f116285951-780x975.webp 780w" sizes="100vw"><img src="assets/img/photo-f116285951-1280.webp" srcset="assets/img/photo-f116285951-500.webp 500w, assets/img/photo-f116285951-960.webp 960w, assets/img/photo-f116285951-1280.webp 1280w, assets/img/photo-f116285951-1920.webp 1920w" sizes="100vw" width="1920" height="1282" alt="Un barbero corta el pelo a un cliente con peine y máquina" fetchpriority="high" decoding="async" data-source="stand-in" data-subject="stand-in" style="object-position: 50% 38%"></picture>
+    <div class="wrap"><div class="hero-text"><div class="hero__text">
+      <h1 id="hero-h">Barbería masculina, Centre de Sabadell</h1>
+      <p class="hero__lead">Corte, barba y afeitado a navaja. Corte clásico <span data-assumed>17&nbsp;€</span>.</p>
+      <div class="btn-row"><a class="btn btn--primary" href="#cita">Reservar cita</a></div>
+      <ul class="oferta"><li>Corte</li><li>Barba</li><li>Afeitado a navaja</li><li>Degradado</li><li>Perfilado</li></ul>
+    </div></div></div>
+  </section>
+
+  <section class="section" id="servicios" aria-labelledby="servicios-h" style="--hm: 2">
+    <div class="wrap">
+      <div class="section-head section-head--split">
+        <h2 id="servicios-h">Servicios y precios</h2>
+        <p>Precio y duración de cada servicio. <a class="link" href="#local">Ver el local</a></p>
+      </div>
+      <div class="grid grid--top">
+        <div class="span-6 menu-groups">
+          <div><h3 class="t-label">Cabello</h3><ul class="rows"><li><span class="rows__name">Corte clásico<small>30 minutos</small></span><span class="rows__value" data-assumed>17 €</span></li><li><span class="rows__name">Degradado<small>45 minutos</small></span><span class="rows__value" data-assumed>19 €</span></li><li><span class="rows__name">Corte infantil<small>30 minutos</small></span><span class="rows__value" data-assumed>13 €</span></li><li><span class="rows__name">Corte y lavado<small>45 minutos</small></span><span class="rows__value" data-assumed>21 €</span></li></ul></div>
+          <div><h3 class="t-label">Barba y afeitado</h3><ul class="rows"><li><span class="rows__name">Arreglo de barba<small>20 minutos</small></span><span class="rows__value" data-assumed>12 €</span></li><li><span class="rows__name">Afeitado a navaja<small>30 minutos</small></span><span class="rows__value" data-assumed>19 €</span></li><li><span class="rows__name">Corte y barba<small>60 minutos</small></span><span class="rows__value" data-assumed>27 €</span></li><li><span class="rows__name">Perfilado<small>15 minutos</small></span><span class="rows__value" data-assumed>8 €</span></li></ul></div>
+        </div>
+        <div class="span-6 start-7 pair">
+          <a class="shot pair-foto" href="#local" aria-label="Ver el local (foto de un afeitado a navaja)"><img src="assets/img/photo-f116286199.webp" srcset="assets/img/photo-f116286199-500.webp 500w, assets/img/photo-f116286199-960.webp 960w, assets/img/photo-f116286199.webp 1280w" sizes="(max-width: 1023px) 160vw, 50vw" width="1280" height="853" alt="Un barbero repasa a navaja el cuello de un cliente con espuma" loading="lazy" decoding="async" data-source="stand-in" data-subject="stand-in"></a>
+          <a class="shot pair-foto" href="#local" aria-label="Ver el local (foto de un corte a máquina)"><img src="assets/img/photo-f116285949-960.webp" srcset="assets/img/photo-f116285949-500.webp 500w, assets/img/photo-f116285949-960.webp 960w" sizes="(max-width: 1023px) 100vw, 50vw" width="960" height="1433" alt="Corte a máquina sobre peine en la parte alta de la cabeza" loading="lazy" decoding="async" data-source="stand-in" data-subject="stand-in"></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="visita" data-place="visit" aria-labelledby="visita-h">
+    <div class="wrap">
+      <div class="section-head"><h2 id="visita-h">Dónde estamos</h2></div>
+      <p class="type-moment"><a href="https://www.openstreetmap.org/search?query=el%20Centre%2C%20Sabadell">Centre, Sabadell</a></p>
+      <div class="grid grid--top">
+        <div class="span-6 visit-card">
+          <div class="visit">
+            <div class="visit__cols">
+              <div class="visit__col"><dl class="hours" data-tz="Europe/Madrid" data-assumed><dt data-days="tue-fri">Martes a viernes</dt><dd>10:00 a 20:00</dd><dt data-days="sat">Sábado</dt><dd>9:30 a 15:00</dd><dt data-days="sun,mon">Domingo y lunes</dt><dd>Cerrado</dd></dl></div>
+              <div class="visit__col stack-4">
+                <p>Barbería masculina en el Centre de Sabadell, con cita.</p>
+                <a class="btn btn--secondary" href="https://www.openstreetmap.org/search?query=el%20Centre%2C%20Sabadell">Cómo llegar</a>
+              </div>
+            </div>
+            <ul class="visit__rows">
+              <li><span>Atención</span><span data-assumed>Con cita previa</span></li>
+              <li><span>Pago</span><span data-assumed>Efectivo, tarjeta o Bizum</span></li>
+            </ul>
+          </div>
+        </div>
+        <figure class="pl-photo span-6 start-7" style="--pl-r: 1.3333" data-moment="picture-develops"><img src="assets/img/photo-f115207178.webp" srcset="assets/img/photo-f115207178-500.webp 500w, assets/img/photo-f115207178-960.webp 960w, assets/img/photo-f115207178.webp 1280w" sizes="(max-width: 639px) 188vw, (max-width: 1023px) 100vw, 50vw" width="1280" height="853" alt="Interior de barbería en tonos oscuros con sillones, espejos y plantas" loading="lazy" decoding="async" data-source="stand-in" data-subject="stand-in"></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="local" aria-labelledby="local-h">
+    <div class="wrap">
+      <div class="section-head section-head--split">
+        <h2 id="local-h">Sillones, navaja y tijera</h2>
+        <p>Toalla caliente en cada afeitado. <a class="link" href="#servicios">Ver precios</a></p>
+      </div>
+      <div class="trio">
+        <a class="shot" href="#visita" aria-label="Ver dónde estamos (foto de los sillones)" style="--r: 4 / 5"><img src="assets/img/photo-f98767799-960.webp" srcset="assets/img/photo-f98767799-500.webp 500w, assets/img/photo-f98767799-960.webp 960w" sizes="(max-width: 1023px) 120vw, 70vw" width="960" height="722" alt="Sillones de barbero antiguos de cuero marrón junto a una pared de ladrillo" loading="lazy" decoding="async" data-source="stand-in" data-subject="stand-in"></a>
+        <a class="shot" href="#servicios" aria-label="Ver precios (foto de navaja y brocha)" style="--r: 1"><img src="assets/img/photo-f32760214.webp" srcset="assets/img/photo-f32760214-500.webp 500w, assets/img/photo-f32760214-960.webp 960w, assets/img/photo-f32760214.webp 1280w" sizes="100vw" width="1280" height="853" alt="Navaja de afeitar apoyada en un cuenco junto a una brocha" loading="lazy" decoding="async" data-source="stand-in" data-subject="stand-in"></a>
+        <a class="shot" href="#servicios" aria-label="Ver precios (foto de tijeras)" style="--r: 4 / 3"><img src="assets/img/photo-f118131237.webp" srcset="assets/img/photo-f118131237-500.webp 500w, assets/img/photo-f118131237-960.webp 960w, assets/img/photo-f118131237.webp 1280w" sizes="(max-width: 1023px) 100vw, 40vw" width="1280" height="1280" alt="Detalle de unas tijeras de acero damasco abiertas" loading="lazy" decoding="async" data-source="stand-in" data-subject="stand-in"></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="cita" aria-labelledby="cita-h">
+    <div class="wrap">
+      <div class="section-head section-head--split">
+        <h2 id="cita-h">Pide tu cita</h2>
+        <p>Elige servicio, día y hora. Te contestamos para confirmarla.</p>
+      </div>
+      <div class="grid grid--top">
+        <div class="span-6 visit-card">
+          <form class="form" action="mailto:citas@barberiacorvell.example" method="post" enctype="text/plain" data-demo data-endpoint="" data-fix="Campos por corregir: {n}." data-sending="Enviando" data-failed="No se ha enviado. Tus datos siguen aquí; inténtalo de nuevo." data-sent="Hemos recibido tu solicitud para reservar cita." novalidate>
+            <div class="field"><label for="f-nombre">Nombre</label><input id="f-nombre" name="nombre" type="text" autocomplete="name" required aria-describedby="f-nombre-err"><p class="field__error" id="f-nombre-err" hidden>Escribe tu nombre.</p></div>
+            <div class="field"><label for="f-email">Correo electrónico</label><input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="f-email-err"><p class="field__error" id="f-email-err" hidden>Escribe un correo completo, como nombre@dominio.com.</p></div>
+            <div class="field field--full"><label for="f-servicio">Servicio</label><select id="f-servicio" name="servicio" required aria-describedby="f-servicio-err"><option value="">Elige un servicio</option><option>Corte clásico</option><option>Degradado</option><option>Corte infantil</option><option>Corte y lavado</option><option>Arreglo de barba</option><option>Afeitado a navaja</option><option>Corte y barba</option><option>Perfilado</option></select><p class="field__error" id="f-servicio-err" hidden>Elige un servicio de la lista.</p></div>
+            <div class="field"><label for="f-dia">Día</label><input id="f-dia" name="dia" type="date" autocomplete="off" required aria-describedby="f-dia-err"><p class="field__error" id="f-dia-err" hidden>Elige un día de martes a sábado, desde hoy.</p></div>
+            <div class="field"><label for="f-hora">Hora</label><select id="f-hora" name="hora" required aria-describedby="f-hora-err"><option value="">Elige una hora</option><option>9:30</option><option>10:00</option><option>10:30</option><option>11:00</option><option>11:30</option><option>12:00</option><option>12:30</option><option>13:00</option><option>13:30</option><option>14:00</option><option>14:30</option><option>15:00</option><option>15:30</option><option>16:00</option><option>16:30</option><option>17:00</option><option>17:30</option><option>18:00</option><option>18:30</option><option>19:00</option><option>19:30</option></select><p class="field__error" id="f-hora-err" hidden>Elige una hora dentro del horario de ese día.</p></div>
+            <div class="field field--full field--notas"><label for="f-notas">Algo que debamos saber (opcional)</label><textarea id="f-notas" name="notas" rows="2"></textarea></div>
+            <div class="btn-row"><button class="btn btn--primary" type="submit">Reservar cita</button><button class="btn btn--secondary" type="button" data-whatsapp>Escribir por WhatsApp</button></div>
+            <p>WhatsApp: <span data-assumed>000 000 000</span> (número de ejemplo)</p>
+            <p class="form__status" role="status" data-form-status></p>
+          </form>
+        </div>
+        <figure class="pl-photo span-6 start-7 cita-foto" style="--pl-r: 1.3333"><img src="assets/img/photo-f84855888.webp" srcset="assets/img/photo-f84855888-500.webp 500w, assets/img/photo-f84855888-960.webp 960w, assets/img/photo-f84855888.webp 1280w" sizes="(max-width: 1023px) 100vw, 50vw" width="1280" height="853" alt="Fila de sillones y lavabos de una barbería clásica con espejos verdes" loading="lazy" decoding="async" data-source="stand-in" data-subject="stand-in"></figure>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer closing footer--visit" id="contacto" aria-label="Contacto">
+  <div class="wrap">
+    <div class="closing__cta close--word">
+      <p class="close__word" aria-hidden="true">Corvell</p>
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-6 stack-4">
+          <address class="footer__address"><a href="https://www.openstreetmap.org/search?query=el%20Centre%2C%20Sabadell">Centre,<br>Sabadell</a></address>
+        </div>
+        <div class="span-6 start-7 stack-4">
+          <h3>Horario</h3>
+          <dl class="hours" data-tz="Europe/Madrid" data-assumed><dt data-days="tue-fri">Martes a viernes</dt><dd>10:00 a 20:00</dd><dt data-days="sat">Sábado</dt><dd>9:30 a 15:00</dd><dt data-days="sun,mon">Domingo y lunes</dt><dd>Cerrado</dd></dl>
+        </div>
+      </div>
+      <div class="footer__nav">
+        <a class="nav__logo" href="#top"><span class="mark" data-mark="ring" aria-hidden="true"></span>Barbería Corvell</a>
+        <a class="link" href="#servicios">Servicios</a> <a class="link" href="#local">Local</a> <a class="link" href="#visita">Visita</a>
+      </div>
+      <div class="footer__legal">
+        <span>&copy; 2026 Barbería Corvell</span><span><a href="privacidad.html">Privacidad</a> &nbsp; <a href="aviso-legal.html">Condiciones</a></span>
+        <a class="credits" href="credits.html">Fotografías vía Wikimedia Commons</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<nav class="actionbar" aria-label="Acciones rápidas"><a class="btn btn--primary" href="#cita">Reservar cita</a></nav>
+
+<script type="module" src="assets/system.js"></script>
+<script type="module" src="assets/motion/motion.js"></script>
+<script type="module" src="assets/layout/layout.js"></script>
+<script type="module">
+const form = document.querySelector('form[data-demo]');
+form.addEventListener('submit', e => {
+  if (e.defaultPrevented) return;
+  e.preventDefault();
+  form.querySelector('[data-form-status]').textContent = 'Esto es una demostración: no se ha enviado nada.';
+});
+const dia = form.querySelector('#f-dia'), hora = form.querySelector('#f-hora');
+const todas = [...hora.options].slice(1).map(o => o.value);
+const minutos = h => h.split(':').reduce((a, b) => a * 60 + Number(b), 0);
+const hoy = new Date();
+dia.min = [hoy.getFullYear(), hoy.getMonth() + 1, hoy.getDate()].map(n => String(n).padStart(2, '0')).join('-');
+let diaPintado = null;
+function revisarCita() {
+  const fecha = dia.valueAsDate, semana = fecha ? fecha.getUTCDay() : null;
+  const cerrado = semana === 0 || semana === 1;
+  const vale = h => semana === null || cerrado || (semana === 6 ? minutos(h) >= 570 && minutos(h) < 900 : minutos(h) >= 600);
+  dia.setCustomValidity(cerrado ? 'Cerrado ese día' : '');
+  if (diaPintado !== dia.value) {
+    diaPintado = dia.value;
+    const elegida = hora.value;
+    hora.length = 1;
+    todas.filter(vale).forEach(h => hora.add(new Option(h)));
+    hora.value = elegida && vale(elegida) ? elegida : '';
+  }
+}
+form.addEventListener('input', revisarCita, true);
+form.addEventListener('change', revisarCita, true);
+form.addEventListener('reset', () => setTimeout(revisarCita));
+revisarCita();
+form.querySelector('[data-whatsapp]').addEventListener('click', () => {
+  form.querySelector('[data-form-status]').textContent = 'Esto es una demostración: aquí se abriría WhatsApp.';
+});
+const nav = document.querySelector('.nav'), fuera = document.querySelectorAll('main, footer, .actionbar');
+let antes = false;
+new MutationObserver(() => {
+  const abierto = nav.classList.contains('is-open');
+  if (abierto === antes) return;
+  antes = abierto;
+  fuera.forEach(x => x.inert = abierto);
+  if (abierto) nav.querySelector('.nav__link:not(.skip-link)').focus();
+}).observe(nav, { attributeFilter: ['class'] });
+nav.querySelectorAll('.nav__expand').forEach(b => b.setAttribute('aria-label',
+  'Mostrar enlaces de ' + b.closest('.nav__item').querySelector('.nav__link').textContent.trim()));
+</script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" integrity="sha384-HOvlOYPIs/zjoIkWUGXkVmXsjr8GuZLV+Q+rcPwmJOVZVpvTSXQChiN4t9Euv9Vc" crossorigin="anonymous" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" integrity="sha384-P8VzCVnT9NBUkMrpcIZrJbA7EBjJvh/fJS6PmP+4nLIM284DtsImIv8D0fFjIkeh" crossorigin="anonymous" defer></script>
+<script src="animaciones.js" defer></script>
+<div class="aviso-demo" role="note">Web de demostración · datos inventados</div>
+<script>document.addEventListener('submit',function(e){e.preventDefault();var f=e.target;setTimeout(function(){if(f.querySelector('[aria-invalid="true"]'))return;var p=f.querySelector('.aviso-envio')||f.appendChild(document.createElement('p'));p.className='aviso-envio';p.setAttribute('role','status');p.style.gridColumn='1 / -1';p.textContent='Esto es una demostración: no se ha enviado ni guardado nada.'},50)},true)</script>
+</body>
+</html>
